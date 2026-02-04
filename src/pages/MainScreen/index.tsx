@@ -100,7 +100,7 @@ export const MainScreen = () => {
                 <Button
                     variant="outline"
                     onClick={handleLogout}
-                    className="text-white border-white text-primary px-4 py-1"
+                    className="border-white text-primary px-4 py-1"
                 >
                     LOGOUT
                 </Button>
