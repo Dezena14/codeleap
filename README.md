@@ -1,73 +1,24 @@
-# React + TypeScript + Vite
+# CodeLeap Network 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Esta aplicação é uma rede social desenvolvida como parte de um **teste técnico para a vaga de Desenvolvedor Front-end**. O objetivo foi replicar fielmente o design proposto no Figma e implementar funcionalidades de interação em tempo real com a API.
 
-Currently, two official plugins are available:
+## ✨ Funcionalidades Implementadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **CRUD Completo:** Criação, Leitura, Atualização e Remoção de posts.
+- **Login Persistente:** O usuário permanece logado mesmo após recarregar a página (Redux + LocalStorage).
+- **Infinite Scroll:** Carregamento automático e performático de novos posts ao rolar a página.
+- **Animações Fluidas:** Transições suaves de entrada (Fade-in/Slide-up) para melhor UX.
+- **Modais Interativos:** Confirmação de exclusão e edição de conteúdo sem sair da tela principal.
+- **Design Responsivo:** Interface adaptável para diferentes tamanhos de tela.
 
-## React Compiler
+## 🛠️ Tecnologias Utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** (Vite + TypeScript)
+- **Redux Toolkit** (Gerenciamento de Estado Global)
+- **Tailwind CSS** (Estilização, Variáveis de Cor e Animações)
+- **React Icons** (Ícones vetoriais modernos)
+- **Axios** (Integração e consumo de API REST)
+- **Intersection Observer API** (Para o Infinite Scroll)
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+Desenvolvido por Eduardo Dezena.
