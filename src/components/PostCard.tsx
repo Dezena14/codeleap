@@ -6,7 +6,7 @@ import { formatDistanceToNow } from "date-fns";
 export interface Post {
     id: number;
     username: string;
-    created_datetime: string;
+    created_datetime: string | number;
     title: string;
     content: string;
 }
@@ -21,7 +21,14 @@ export const PostCard = ({ post, onDelete, onEdit }: PostCardProps) => {
     const currentUser = useSelector((state: RootState) => state.user.username);
     const isMyPost = currentUser === post.username;
 
-    const time = formatDistanceToNow(new Date(post.created_datetime), {
+    // Hack that creates better reading dates
+    const rawDate = post.created_datetime;
+    const dateValue =
+        typeof rawDate === "number" && rawDate < 10000000000
+            ? rawDate * 1000
+            : rawDate;
+
+    const time = formatDistanceToNow(new Date(dateValue), {
         addSuffix: true,
     });
 

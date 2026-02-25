@@ -16,7 +16,7 @@ export const MainScreen = () => {
     const username = useSelector((state: RootState) => state.user.username);
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const { posts, refresh, fetchNextPage, isLoading } = usePosts();
+    const { posts, refresh, fetchNextPage, isLoading, hasMore } = usePosts();
     const loaderRef = useRef(null);
     const [title, setTitle] = useState("");
     const [content, setContent] = useState("");
@@ -26,7 +26,7 @@ export const MainScreen = () => {
     useEffect(() => {
         const observer = new IntersectionObserver((entries) => {
             const target = entries[0];
-            if (target.isIntersecting) {
+            if (target.isIntersecting && !isLoading && hasMore) {
                 fetchNextPage();
             }
         });
@@ -36,7 +36,7 @@ export const MainScreen = () => {
         }
 
         return () => observer.disconnect();
-    }, [fetchNextPage]);
+    }, [fetchNextPage, isLoading, hasMore]);
 
     useEffect(() => {
         if (!username) {
@@ -65,7 +65,7 @@ export const MainScreen = () => {
     const confirmDelete = async () => {
         if (postToDelete) {
             try {
-                await api.delete(`/${postToDelete}/`);
+                await api.delete(`/${postToDelete}`);
                 setPostToDelete(null);
                 refresh();
             } catch (error) {
@@ -78,7 +78,7 @@ export const MainScreen = () => {
     const confirmEdit = async (newTitle: string, newContent: string) => {
         if (postToEdit) {
             try {
-                await api.patch(`/${postToEdit.id}/`, {
+                await api.patch(`/${postToEdit.id}`, {
                     title: newTitle,
                     content: newContent,
                 });
@@ -94,9 +94,7 @@ export const MainScreen = () => {
     return (
         <div className="min-h-screen bg-background flex flex-col pb-10">
             <header className="bg-primary w-full h-20 flex justify-between items-center px-9 fixed top-0 left-0 z-10">
-                <h1 className="text-white font-bold text-2xl">
-                    Connectly
-                </h1>
+                <h1 className="text-white font-bold text-2xl">Connectly</h1>
                 <Button
                     variant="outline"
                     onClick={handleLogout}

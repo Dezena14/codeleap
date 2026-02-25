@@ -4,15 +4,17 @@ import type { Post } from "../components/PostCard";
 
 export const usePosts = () => {
     const [posts, setPosts] = useState<Post[]>([]);
-    const [nextUrl, setNextUrl] = useState<string | null>(null);
+    const [page, setPage] = useState(1);
+    const [hasMore, setHasMore] = useState(true);
     const [isLoading, setIsLoading] = useState(false);
 
     const refresh = useCallback(async () => {
         setIsLoading(true);
         try {
-            const response = await api.get("/?limit=10&offset=0");
-            setPosts(response.data.results);
-            setNextUrl(response.data.next);
+            const response = await api.get(`?page=1&limit=10`);
+            setPosts(response.data);
+            setPage(2);
+            setHasMore(response.data.length === 10);
         } catch (error) {
             console.error("Erro ao recarregar:", error);
         } finally {
@@ -21,23 +23,32 @@ export const usePosts = () => {
     }, []);
 
     const fetchNextPage = useCallback(async () => {
-        if (!nextUrl || isLoading) return;
+        if (!hasMore || isLoading) return;
 
         setIsLoading(true);
         try {
-            const response = await api.get(nextUrl);
-            setPosts((prev) => [...prev, ...response.data.results]);
-            setNextUrl(response.data.next);
+            const response = await api.get(`?page=${page}&limit=10`);
+            if (response.data.length > 0) {
+                setPosts((prev) => {
+                    const newPosts = response.data.filter(
+                        (p: Post) =>
+                            !prev.some((existing) => existing.id === p.id),
+                    );
+                    return [...prev, ...newPosts];
+                });
+                setPage((prev) => prev + 1);
+            }
+            setHasMore(response.data.length === 10);
         } catch (error) {
             console.error("Erro ao buscar mais posts:", error);
         } finally {
             setIsLoading(false);
         }
-    }, [nextUrl, isLoading]);
+    }, [page, hasMore, isLoading]);
 
     useEffect(() => {
         refresh();
     }, [refresh]);
 
-    return { posts, refresh, fetchNextPage, isLoading };
+    return { posts, refresh, fetchNextPage, isLoading, hasMore };
 };
