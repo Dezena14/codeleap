@@ -1,24 +1,24 @@
-# CodeLeap Network 🚀
+# Connectly
 
-Esta aplicação é uma rede social desenvolvida como parte de um **teste técnico para a vaga de Desenvolvedor Front-end**. O objetivo foi replicar fielmente o design proposto no Figma e implementar funcionalidades de interação em tempo real com a API.
+This is a modern social media application designed to demonstrate high-performance front-end development, featuring real-time API interactions and a polished user experience.
 
-## ✨ Funcionalidades Implementadas
+## ✨ Features
 
-- **CRUD Completo:** Criação, Leitura, Atualização e Remoção de posts.
-- **Login Persistente:** O usuário permanece logado mesmo após recarregar a página (Redux + LocalStorage).
-- **Infinite Scroll:** Carregamento automático e performático de novos posts ao rolar a página.
-- **Animações Fluidas:** Transições suaves de entrada (Fade-in/Slide-up) para melhor UX.
-- **Modais Interativos:** Confirmação de exclusão e edição de conteúdo sem sair da tela principal.
-- **Design Responsivo:** Interface adaptável para diferentes tamanhos de tela.
+- **Full CRUD:** Create, Read, Update, and Delete posts seamlessly.
+- **Login Persistente:** Users stay logged in even after refreshing the page (Redux + LocalStorage).
+- **Infinite Scroll:** Automatic and high-performance loading of new posts as you scroll.
+- **Fluid Animations:** Smooth entry transitions (Fade-in/Slide-up) for enhanced UX.
+- **Interactive Modals:** Confirmation for deletion and content editing without leaving the main screen.
+- **Responsive Design:** Fully adaptable interface for all screen sizes.
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tech Stack
 
 - **React** (Vite + TypeScript)
-- **Redux Toolkit** (Gerenciamento de Estado Global)
-- **Tailwind CSS** (Estilização, Variáveis de Cor e Animações)
-- **React Icons** (Ícones vetoriais modernos)
-- **Axios** (Integração e consumo de API REST)
-- **Intersection Observer API** (Para o Infinite Scroll)
+- **Redux Toolkit** (Global State Management)
+- **Tailwind CSS** (Styling, Color Variables, and Animations)
+- **React Icons** (Modern vector icons)
+- **Axios** (REST API integration)
+- **Intersection Observer API** (Optimized Infinite Scroll)
 
 ---
-Desenvolvido por Eduardo Dezena.
+Developed by Eduardo Dezena.

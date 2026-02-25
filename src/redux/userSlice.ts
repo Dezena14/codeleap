@@ -3,7 +3,7 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 interface UserState {
     username: string | null;
 }
-const savedUsername = localStorage.getItem('codeleap_user');
+const savedUsername = localStorage.getItem('connectly_user');
 
 const initialState: UserState = {
     username: savedUsername || null,
@@ -15,11 +15,11 @@ export const userSlice = createSlice({
     reducers: {
         signup: (state, action: PayloadAction<string>) => {
             state.username = action.payload;
-            localStorage.setItem('codeleap_user', action.payload);
+            localStorage.setItem('connectly_user', action.payload);
         },
         logout: (state) => {
             state.username = null;
-            localStorage.removeItem('codeleap_user');
+            localStorage.removeItem('connectly_user');
         },
     },
 });

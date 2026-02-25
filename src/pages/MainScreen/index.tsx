@@ -95,7 +95,7 @@ export const MainScreen = () => {
         <div className="min-h-screen bg-background flex flex-col pb-10">
             <header className="bg-primary w-full h-20 flex justify-between items-center px-9 fixed top-0 left-0 z-10">
                 <h1 className="text-white font-bold text-2xl">
-                    CodeLeap Network
+                    Connectly
                 </h1>
                 <Button
                     variant="outline"
