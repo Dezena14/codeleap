@@ -11,7 +11,7 @@ export const usePosts = () => {
     const refresh = useCallback(async () => {
         setIsLoading(true);
         try {
-            const response = await api.get(`?page=1&limit=10`);
+            const response = await api.get(`?page=1&limit=10&sortBy=created_datetime&order=desc`);
             setPosts(response.data);
             setPage(2);
             setHasMore(response.data.length === 10);
@@ -27,7 +27,7 @@ export const usePosts = () => {
 
         setIsLoading(true);
         try {
-            const response = await api.get(`?page=${page}&limit=10`);
+            const response = await api.get(`?page=${page}&limit=10&sortBy=created_datetime&order=desc`);
             if (response.data.length > 0) {
                 setPosts((prev) => {
                     const newPosts = response.data.filter(
