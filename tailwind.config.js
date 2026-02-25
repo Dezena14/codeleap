@@ -4,10 +4,14 @@ export default {
     theme: {
         extend: {
             colors: {
-                primary: "#7695EC", // Azul
+                primary: "#54428E", // Azul
                 success: "#47B960", // Verde
                 danger: "#FF5151", // Vermelho
-                background: "#DDDDDD", // Cinza
+                background: "#8963BA", // Cinza
+                /* primary: "#4A90E2", // Azul
+                success: "#47B960", // Verde
+                danger: "#FF5151", // Vermelho
+                background: "#6986b1", // Cinza */
             },
             animation: {
                 "fade-in": "fadeIn 0.3s ease-out forwards",

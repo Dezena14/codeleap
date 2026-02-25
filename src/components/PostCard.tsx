@@ -27,7 +27,7 @@ export const PostCard = ({ post, onDelete, onEdit }: PostCardProps) => {
 
     return (
         <div className="bg-white border border-gray-300 rounded-2xl mb-6 overflow-hidden shadow-sm animate-slide-up">
-            <div className="bg-[#7695EC] p-6 flex justify-between items-center text-white">
+            <div className="bg-primary p-6 flex justify-between items-center text-white">
                 <h3 className="font-bold text-xl truncate w-[80%]">
                     {post.title}
                 </h3>

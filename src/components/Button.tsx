@@ -15,7 +15,7 @@ export const Button = ({
     ...props
 }: ButtonProps) => {
     const variants = {
-        primary: "bg-primary hover:bg-blue-600 text-white",
+        primary: "bg-primary hover:bg-[#8963BA] text-white",
         success: "bg-success hover:bg-green-600 text-white",
         danger: "bg-danger hover:bg-red-600 text-white",
         outline: "bg-white border border-black text-black hover:bg-gray-100",
