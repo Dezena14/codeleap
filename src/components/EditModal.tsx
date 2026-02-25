@@ -25,7 +25,7 @@ export const EditModal = ({
 
     return (
         <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-            <div className="bg-white p-6 rounded-2xl w-[660px] max-w-[90%] shadow-lg shadow-lg animate-fade-in">
+            <div className="bg-white p-6 rounded-2xl w-[660px] max-w-[90%] shadow-lg animate-fade-in">
                 <h2 className="text-xl font-bold mb-6">Edit item</h2>
                 <Input
                     label="Title"
